@@ -1,0 +1,6 @@
+@TelemarketAPI_HostAddress = http://localhost:7018
+
+GET {{TelemarketAPI_HostAddress}}/api/calls
+Accept: application/json
+
+###
