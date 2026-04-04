@@ -20,7 +20,9 @@ namespace TelemarketAPI.Controllers
         [HttpGet]
         public async Task<IActionResult> GetCalls()
         {
-            var calls = await _context.Calls.ToListAsync();
+            var calls = await _context.Calls
+                .Include(c => c.Restaurant)
+                .ToListAsync();
             return Ok(calls);
         }
 
@@ -35,7 +37,9 @@ namespace TelemarketAPI.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetCallById(int id)
         {
-            var call = await _context.Calls.FindAsync(id);
+            var call = await _context.Calls
+                .Include(c => c.Restaurant)
+                .FirstOrDefaultAsync(c => c.Id == id);
             if (call == null)
             {
                 return NotFound();

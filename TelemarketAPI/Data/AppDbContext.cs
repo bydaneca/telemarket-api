@@ -10,5 +10,6 @@ namespace TelemarketAPI.Data
         }
 
         public DbSet<CallRecord> Calls { get; set; }
+        public DbSet<Restaurant> Restaurants { get; set; }
     }
 }
