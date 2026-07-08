@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TelemarketAPI.Data;
 using TelemarketAPI.Models;
@@ -45,6 +44,25 @@ namespace TelemarketAPI.Controllers
                 return NotFound();
             }
             return Ok(call);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateCall(int id, [FromBody] CallRecord call)
+        {
+            var existing = await _context.Calls.FindAsync(id);
+            if (existing == null) return NotFound();
+
+            existing.RestaurantId = call.RestaurantId;
+            existing.ContactName = call.ContactName;
+            existing.ContactNumber = call.ContactNumber;
+            existing.Outcome = call.Outcome;
+            existing.Notes = call.Notes;
+            existing.Actions = call.Actions;
+            existing.ActionDate = call.ActionDate;
+            existing.CallDate = call.CallDate;
+
+            await _context.SaveChangesAsync();
+            return Ok(existing);
         }
 
         [HttpDelete("{id}")]
